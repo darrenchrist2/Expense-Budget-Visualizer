@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense &amp; Budget Visualizer</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Expense &amp; Budget Visualizer</h1>
+    <button id="theme-toggle" aria-label="Toggle dark/light mode">Dark Mode</button>
+  </header>
+
+  <main>
+    <section id="balance-section">
+      <p>Total Spent: <span id="balance-display">$0.00</span></p>
+    </section>
+
+    <section id="form-section">
+      <h2>Add Transaction</h2>
+      <form id="transaction-form" novalidate>
+        <input id="item-name" type="text" placeholder="Item name" autocomplete="off" />
+        <input id="item-amount" type="number" placeholder="Amount" min="0.01" step="0.01" />
+        <select id="item-category">
+          <option value="">Select category</option>
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Fun">Fun</option>
+          <option value="custom">Custom...</option>
+        </select>
+        <input id="custom-category" type="text" placeholder="Custom category" hidden />
+        <p id="form-error" role="alert" aria-live="polite"></p>
+        <button type="submit">Add Transaction</button>
+      </form>
+    </section>
+
+    <section id="list-section">
+      <h2>Transactions</h2>
+      <div id="sort-controls">
+        <button data-sort="amount">Sort by Amount</button>
+        <button data-sort="category">Sort by Category</button>
+      </div>
+      <ul id="transaction-list"></ul>
+    </section>
+
+    <section id="chart-section">
+      <h2>Spending by Category</h2>
+      <canvas id="spending-chart"></canvas>
+      <p id="chart-empty" hidden>No transactions yet.</p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
